@@ -5,7 +5,7 @@
 // color는 오브젝트의 선 색입니다. {"hi": "#2f6fd6", "edge": "#7a9ccf"}처럼 # 색 코드로 씁니다(hi 강조선 · edge 윤곽선 · mid 기본선 · lo 흐린선 · stroke 선 굵기 0.5~2.5). 비워 두면 기본 색입니다.
 // 메모(note)에는 위의 내용 · 의도 · 기준에 없는 새 사실을 한 가지 적습니다(물건 이름, 곡 하나, 고르다 뺀 것 등). 같은 말을 다시 쓰면 글이 비어 보입니다.
 // archive는 서브 페이지에 보관하는 그 주의 작업입니다. itemsLabel(모은 것의 이름) · items(모은 것: title 제목 · meta 곁글 · text 한 줄 · src 이미지) · open(열어 볼 페이지: label · href). 서브 페이지에는 items가 사진 한 장 + 제목 · 설명으로 넘어가는 화면으로 나옵니다. 이미지는 images 폴더에, 열어 볼 페이지는 작품 폴더에 복사해 두고 그 경로를 씁니다.
-// embed(선택)는 열어 볼 페이지를 서브 페이지 화면 안에 그대로 넣는 값입니다: "embed": {"src": "작품/10주/레코드/index.html", "title": "10주 내 음악 페이지"}. 내 페이지가 화면 안에서 어색하면 embed를 지우고 open만 씁니다.
+// embed(선택)는 열어 볼 페이지를 서브 페이지 화면 안에 그대로 넣는 값입니다: "embed": {"src": "works/w10/record/index.html", "title": "10주 내 음악 페이지"}. 내 페이지가 화면 안에서 어색하면 embed를 지우고 open만 씁니다.
 // 쉼표 · 따옴표 · 괄호가 하나라도 빠지면 화면이 비고 빨간 문구가 나옵니다. 그럴 땐 data_첫판.js와 비교하세요.
 window.GALLERY = {
   "author": "황예슬",
@@ -236,11 +236,11 @@ window.GALLERY = {
         "open": [
           {
             "label": "레코드 페이지 열기",
-            "href": "작품/10주/레코드/index.html"
+            "href": "works/w10/record/index.html"
           }
         ],
         "embed": {
-          "src": "작품/10주/레코드/index.html",
+          "src": "works/w10/record/index.html",
           "title": "10주 내 음악 페이지"
         }
       }
@@ -292,7 +292,7 @@ window.GALLERY = {
         "open": [
           {
             "label": "극장 페이지 열기",
-            "href": "작품/11주/극장/index.html"
+            "href": "works/w11/theater/index.html"
           }
         ]
       }
