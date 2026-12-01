@@ -215,6 +215,35 @@ nav a:hover{color:var(--orange)}
   .card{width:36%;left:var(--mx);top:var(--my)}
   .notes .wrap{grid-template-columns:1fr;gap:20px}
 }
+
+/* CD 랙 — 플레이어와 같은 금속판 선반 위에 CD 케이스 다섯 장. 올리면 CD가 살짝 올라오고, 재생 중인 곡은 더 올라와 주황 테두리 */
+.rack{position:relative;padding:56px 44px 22px;border-radius:12px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,transparent 1px 3px),linear-gradient(180deg,#efeeea,#dcdbd6 70%,#d2d1cc);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.08),0 2px 3px rgba(0,0,0,.12),0 34px 50px -30px rgba(0,0,0,.4)}
+.rack::before,.rack::after{content:"";position:absolute;top:16px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a9a8a3 60%,#7d7c78);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.rack::before{left:16px}.rack::after{right:16px}
+.rack-row,.rack-caps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.rack-row{align-items:end;position:relative;z-index:1}
+.shelf{height:16px;margin:-2px -20px 0;border-radius:3px;background:linear-gradient(#fbfbfa,#cfcec9);box-shadow:0 1px 0 rgba(0,0,0,.08),0 12px 16px -10px rgba(0,0,0,.45);position:relative;z-index:2}
+.rack-caps{margin-top:16px}
+.rack-caps .cap{font:300 11px/1.3 var(--mono);color:#3d3d40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rack-caps .cap b{font-weight:500;color:#141416;margin-right:5px}
+.rack-caps .cap.on b{color:var(--orange)}
+.cdcase{position:relative;display:block;width:100%;aspect-ratio:1/1.04;padding:0;border:0;background:none;cursor:pointer}
+.cdcase .disc{position:absolute;left:9%;width:82%;top:2%;aspect-ratio:1;border-radius:50%;z-index:0;
+  background:radial-gradient(circle,#e9eaec 0 15%,transparent 15.5%),conic-gradient(from 20deg,#d5d8dc,#fafbfc,#c2c6cb,#eef0f3,#cdd1d6,#fbfcfd,#d5d8dc);
+  -webkit-mask:radial-gradient(circle,transparent 0 6%,#000 6.5%);mask:radial-gradient(circle,transparent 0 6%,#000 6.5%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .7s var(--ease)}
+.cdcase .box{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1;border-radius:3px;z-index:1;overflow:hidden;background:#151517;
+  box-shadow:0 1px 1px rgba(0,0,0,.3),0 10px 14px -8px rgba(0,0,0,.55);transition:transform .5s var(--ease),box-shadow .3s}
+.cdcase .img{position:absolute;inset:0 0 0 8%;background:#888 center/cover no-repeat}
+.cdcase .box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8%;z-index:2;background:repeating-linear-gradient(180deg,#2a2a2d 0 2px,#3b3b3f 2px 4px);box-shadow:inset -1px 0 0 rgba(255,255,255,.12)}
+.cdcase .box::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.38) 0 18%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12) 85%,rgba(255,255,255,0));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.cdcase:hover .disc{transform:translateY(-26%) rotate(40deg)}
+.cdcase:hover .box{transform:translateY(-2px)}
+.cdcase[aria-current="true"] .disc{transform:translateY(-38%) rotate(120deg)}
+.cdcase[aria-current="true"] .box{box-shadow:0 0 0 2px var(--orange),0 10px 14px -8px rgba(0,0,0,.55)}
+@media (max-width:640px){.rack{padding:44px 16px 16px}.rack-row,.rack-caps{gap:10px}.shelf{margin:-2px -8px 0}.rack-caps .cap{font-size:9px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -257,9 +286,9 @@ nav a:hover{color:var(--orange)}
     </div>
   </section>
 
-  <section class="wrap board" id="board" aria-label="Cork Board">
-    <h2 class="sec-title">Cork Board<small class="mono">click to play · drag to move</small></h2>
-    <div class="frame"><div class="cork" id="cork"></div></div>
+  <section class="wrap board" id="board" aria-label="CD Rack">
+    <h2 class="sec-title">CD Rack<small class="mono">click to play</small></h2>
+    <div class="rack" id="cork"></div>
   </section>
 
   <section class="notes" id="notes">
@@ -277,7 +306,7 @@ nav a:hover{color:var(--orange)}
   "subtitle": "Five records.",
   "author": "황예슬",
   "summary": [
-    "Cork Board의 재킷을 누르면 그 곡이 재생됩니다.\n곡이 끝나면 다음 곡으로 넘어갑니다."
+    "CD Rack의 케이스를 누르면 그 곡이 재생됩니다.\n곡이 끝나면 다음 곡으로 넘어갑니다."
   ],
   "tracks": [
     {
@@ -351,7 +380,7 @@ nav a:hover{color:var(--orange)}
       }
     }
   ],
-  "afterword": "[라이너 노트 — 두세 문장]"
+  "afterword": "곡 전체보다 인트로나 멜로디, 가사 한 구절이 좋아서 고른 다섯 곡입니다.\n분위기가 비슷한 곡끼리 이어 듣고, 마지막 Aqua Man이 다섯 곡을 마무리합니다."
 }
 </script>
 
@@ -405,48 +434,10 @@ show(0, 0);
 // 재킷 — 가장 큰 썸네일이 없으면 hq로 바꾼다
 T.forEach(t => { const u = art(t); if (!u) return; const im = new Image(); im.onerror = () => { if (!yt(t)) return; t.image = `https://i.ytimg.com/vi/${yt(t).id}/hqdefault.jpg`; document.querySelectorAll(`[data-art="${t.no}"]`).forEach(el => paint(el, t)); if (T[cur] === t) paint($('art'), t); }; im.src = u; });
 
-// 코르크 보드 — 그림 속 자리 그대로 (넓은 화면 x·y·기울기 / 좁은 화면 x·y)
-const SPOT = [[3, 24, -10, 4, 3], [25, 44, -24, 56, 8], [46, 10, -5, 8, 36], [66, 50, 3, 58, 42], [77, 6, 8, 24, 68]];
-$('cork').innerHTML = T.map((t, i) => { const [x, y, r, mx, my] = SPOT[i]; return `<button class="card" data-i="${i}" style="--x:${x}%;--y:${y}%;--r:${r}deg;--mx:${mx}%;--my:${my}%" aria-label="${esc(t.no)} ${esc(name(t))} 재생"><span class="pin"></span><div class="in"><div class="img" data-art="${esc(t.no)}"></div><p class="cap"><b>${esc(t.no)}</b>${esc(name(t))}</p></div></button>`; }).join('');
+// CD 랙 — 케이스 다섯 장을 선반에 나란히. 누르면 그 곡을 재생하고 플레이어로 올라간다
+$('cork').innerHTML = `<div class="rack-row">${T.map((t, i) => `<button class="cdcase" data-i="${i}" aria-label="${esc(t.no)} ${esc(name(t))} 재생"><span class="disc"></span><span class="box"><span class="img" data-art="${esc(t.no)}"></span></span></button>`).join('')}</div><div class="shelf"></div><div class="rack-caps">${T.map((t, i) => `<p class="cap" data-i="${i}"><b>${esc(t.no)}</b>${esc(name(t))}</p>`).join('')}</div>`;
 T.forEach(t => document.querySelectorAll(`[data-art="${t.no}"]`).forEach(el => paint(el, t)));
-
-let z = 10;
-$('cork').addEventListener('pointerdown', e => {
-  const c = e.target.closest('.card'); if (!c) return;
-  const box = $('cork').getBoundingClientRect(), r = c.getBoundingClientRect();
-  const ox = e.clientX - r.left, oy = e.clientY - r.top, sx = e.clientX, sy = e.clientY;
-  let moved = false, held = true, px = e.clientX, vx = 0, raf = 0;
-  // 흔들림 — 압정 자리를 축으로 매달린 사진처럼 (용수철 + 감쇠)
-  const base = parseFloat(c.style.getPropertyValue('--r')) || 0;
-  let a = base, w = 0, rest = base;
-  const tick = () => {
-    const target = held ? base + Math.max(-30, Math.min(30, vx * 1.8)) : rest;
-    w += (target - a) * .12; w *= .82; a += w; vx *= .86;
-    c.style.setProperty('--r', a.toFixed(2) + 'deg');
-    if (held || Math.abs(w) > .015 || Math.abs(target - a) > .05) raf = requestAnimationFrame(tick);
-    else { c.style.setProperty('--r', rest.toFixed(2) + 'deg'); c.classList.remove('live'); }
-  };
-  c.style.zIndex = ++z; c.setPointerCapture(e.pointerId);
-  const mv = ev => {
-    if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
-    if (!moved) { moved = true; c.classList.add('drag', 'live'); c.classList.remove('repin'); raf = requestAnimationFrame(tick); }
-    vx = vx * .5 + (ev.clientX - px) * .5; px = ev.clientX;
-    const x = Math.min(Math.max(ev.clientX - box.left - ox, -r.width * .2), box.width - r.width * .8);
-    const y = Math.min(Math.max(ev.clientY - box.top - oy, -r.height * .1), box.height - r.height * .7);
-    c.style.left = x / box.width * 100 + '%'; c.style.top = y / box.height * 100 + '%';
-  };
-  const up = () => {
-    c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
-    held = false;
-    if (!moved) { load(+c.dataset.i); $('stage').scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-    // 놓은 순간의 기울기 그대로 다시 꽂는다
-    rest = Math.max(base - 30, Math.min(base + 30, a));
-    c.classList.remove('drag'); void c.offsetWidth; c.classList.add('repin');
-    c.addEventListener('animationend', () => c.classList.remove('repin'), {once: true});
-  };
-  c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-});
-$('cork').addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); load(+c.dataset.i); } });
+$('cork').addEventListener('click', e => { const c = e.target.closest('.cdcase'); if (!c) return; load(+c.dataset.i); $('stage').scrollIntoView({behavior: 'smooth', block: 'start'}); });
 
 // 색 — 흰색 ↔ 차콜, 페이지 전체 (이 브라우저에 기억)
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -512,7 +503,8 @@ function load(i, autoplay = true){
   $('np').title = `${t.artist} - ${name(t)}`;
   $('why').innerHTML = br(t.reason);
   show(0, 0);
-  document.querySelectorAll('.card').forEach(c => c.setAttribute('aria-current', +c.dataset.i === cur ? 'true' : 'false'));
+  document.querySelectorAll('.cdcase').forEach(c => c.setAttribute('aria-current', +c.dataset.i === cur ? 'true' : 'false'));
+  document.querySelectorAll('.rack-caps .cap').forEach(c => c.classList.toggle('on', +c.dataset.i === cur));
   const live = autoplay && canYT && ready && yt(t);
   cue(i, live);   // 클릭 순간에 바로 불러야 브라우저가 소리 재생을 허락한다
   if (autoplay && !live) setTimeout(play, same ? 200 : 900);
